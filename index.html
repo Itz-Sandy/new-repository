@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stylish CRUD Application</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:ital,wght@0,400;0,600;1,400&display=swap");
+      body {
+        font-family: "Roboto Slab", serif;
+        margin: 0;
+        background: #f1f1f1;
+        color: #444;
+        font-style: italic;
+      }
+      h1 {
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+        color: #222;
+        background: #d9d9d9;
+        font-weight: 600;
+        font-style: normal;
+      }
+      p {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 15px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        font-size: 15px;
+        color: #555;
+        font-style: italic;
+      }
+      .card {
+        max-width: 900px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        font-style: normal;
+      }
+      .form-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      input,
+      textarea {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        color: #333;
+        font-family: "Roboto Slab", serif;
+        font-style: italic;
+      }
+      button {
+        background: #777;
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        font-size: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-family: "Roboto Slab", serif;
+        font-style: normal;
+      }
+      button:hover {
+        background: #555;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-family: "Roboto Slab", serif;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+        text-align: left;
+        font-size: 14px;
+        font-style: italic;
+      }
+      th {
+        background: #888;
+        color: #fff;
+        font-style: italic;
+      }
+      .actions button {
+        background: #999;
+        margin-right: 6px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-style: normal;
+      }
+      .actions button:last-child {
+        background: #666;
+      }
+      #search {
+        padding: 8px;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        width: 200px;
+        float: right;
+        color: #333;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CRUD Application</h1>
+    <p>
+      <strong>CRUD</strong> = <strong>Create</strong>, <strong>Read</strong>,
+      <strong>Update</strong>, <strong>Delete</strong>
+    </p>
+    <div class="card">
+      <div class="form-group">
+        <input id="title" placeholder="Title" />
+        <input id="category" placeholder="Category" />
+        <input id="due" type="date" />
+      </div>
+      <div class="form-group">
+        <textarea id="notes" placeholder="Notes" rows="2"></textarea>
+      </div>
+      <button onclick="addItem()">Create</button>
+      <input id="search" placeholder="Search..." oninput="renderTable()" />
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Due</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <script>
+      let items = JSON.parse(localStorage.getItem("items") || "[]");
+      if (items.length === 0) {
+        items = [
+          {
+            id: Date.now() + 1,
+            title: "Project Plan",
+            category: "Work",
+            due: "2025-08-20",
+            notes: "Draft project milestones",
+          },
+          {
+            id: Date.now() + 2,
+            title: "Grocery List",
+            category: "Personal",
+            due: "2025-08-18",
+            notes: "Buy fruits and veggies",
+          },
+          {
+            id: Date.now() + 3,
+            title: "Blog Post",
+            category: "Writing",
+            due: "2025-08-25",
+            notes: "Finish first draft",
+          },
+        ];
+        saveItems();
+      }
+      function saveItems() {
+        localStorage.setItem("items", JSON.stringify(items));
+      }
+      function addItem() {
+        const t = document.getElementById("title").value.trim();
+        const c = document.getElementById("category").value.trim();
+        const d = document.getElementById("due").value;
+        const n = document.getElementById("notes").value.trim();
+        if (!t) {
+          alert("Title is required");
+          return;
+        }
+        items.push({ id: Date.now(), title: t, category: c, due: d, notes: n });
+        saveItems();
+        clearForm();
+        renderTable();
+      }
+      function clearForm() {
+        ["title", "category", "due", "notes"].forEach(
+          (id) => (document.getElementById(id).value = "")
+        );
+      }
+      function deleteItem(id) {
+        if (!confirm("Delete this record?")) return;
+        items = items.filter((i) => i.id !== id);
+        saveItems();
+        renderTable();
+      }
+      function editItem(id) {
+        const it = items.find((i) => i.id === id);
+        document.getElementById("title").value = it.title;
+        document.getElementById("category").value = it.category;
+        document.getElementById("due").value = it.due;
+        document.getElementById("notes").value = it.notes;
+        deleteItem(id);
+      }
+      function renderTable() {
+        const q = document.getElementById("search").value.toLowerCase();
+        const tb = document.getElementById("tbody");
+        tb.innerHTML = "";
+        items
+          .filter(
+            (i) =>
+              !q ||
+              [i.title, i.category, i.notes].join(" ").toLowerCase().includes(q)
+          )
+          .forEach((i) => {
+            tb.insertAdjacentHTML(
+              "beforeend",
+              `<tr style="font-style:italic"><td>${i.title}</td><td>${
+                i.category || "-"
+              }</td><td>${i.due || "-"}</td><td>${
+                i.notes || "-"
+              }</td><td class="actions"><button onclick="editItem(${
+                i.id
+              })">Update</button><button onclick="deleteItem(${
+                i.id
+              })">Delete</button></td></tr>`
+            );
+          });
+      }
+      renderTable();
+    </script>
+  </body>
+</html>
