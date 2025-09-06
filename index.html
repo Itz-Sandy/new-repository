@@ -1,241 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stylish CRUD Application</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase - E-Commerce</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:ital,wght@0,400;0,600;1,400&display=swap");
       body {
-        font-family: "Roboto Slab", serif;
         margin: 0;
-        background: #f1f1f1;
-        color: #444;
-        font-style: italic;
+        font-family: sans-serif;
+        background: #071126;
+        color: #e6eef8;
       }
-      h1 {
-        text-align: center;
-        padding: 20px;
-        margin: 0;
-        color: #222;
-        background: #d9d9d9;
-        font-weight: 600;
-        font-style: normal;
+      header {
+        background: #0b1220;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
       }
-      p {
-        max-width: 800px;
-        margin: 20px auto;
-        padding: 15px;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        font-size: 15px;
-        color: #555;
-        font-style: italic;
+      nav a {
+        margin: 0 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: #081726;
+        color: #e6eef8;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        background: #173047;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 18px;
       }
       .card {
-        max-width: 900px;
-        margin: 20px auto;
-        background: #fff;
+        background: linear-gradient(135deg, #0b1220, #122033);
+        border-radius: 12px;
         padding: 20px;
-        border-radius: 16px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-        font-style: normal;
-      }
-      .form-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 15px;
-      }
-      input,
-      textarea {
-        flex: 1;
-        padding: 10px;
-        font-size: 14px;
-        border: 1px solid #aaa;
-        border-radius: 8px;
-        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
-        color: #333;
-        font-family: "Roboto Slab", serif;
-        font-style: italic;
-      }
-      button {
-        background: #777;
         color: #fff;
-        border: none;
-        padding: 10px 16px;
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        margin-bottom: 20px;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+      }
+      .card h3 {
+        margin: 12px 0 6px;
+        font-size: 20px;
+      }
+      .card p {
+        margin: 0 0 12px;
         font-size: 14px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background 0.3s;
-        font-family: "Roboto Slab", serif;
-        font-style: normal;
+        color: #ccc;
       }
-      button:hover {
-        background: #555;
+      .card .icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+        color: #ff6600;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-        font-family: "Roboto Slab", serif;
-      }
-      th,
-      td {
-        padding: 10px;
-        border-bottom: 1px solid #ccc;
-        text-align: left;
-        font-size: 14px;
-        font-style: italic;
-      }
-      th {
-        background: #888;
-        color: #fff;
-        font-style: italic;
-      }
-      .actions button {
-        background: #999;
-        margin-right: 6px;
-        padding: 6px 10px;
+      .btn {
+        padding: 8px 16px;
         border-radius: 6px;
-        font-size: 13px;
-        font-style: normal;
+        border: none;
+        cursor: pointer;
+        background: #ff6600;
+        color: #fff;
+        font-weight: 600;
+        transition: 0.3s;
       }
-      .actions button:last-child {
-        background: #666;
+      .btn:hover {
+        background: #e65c00;
       }
-      #search {
+      footer {
+        padding: 12px;
+        text-align: center;
+        color: #94a3b8;
+        margin-top: 20px;
+      }
+      input {
+        width: 100%;
         padding: 8px;
-        border: 1px solid #aaa;
-        border-radius: 8px;
-        width: 200px;
-        float: right;
-        color: #333;
-        font-style: italic;
+        margin: 6px 0;
+        border-radius: 4px;
+        border: none;
+      }
+      h2 {
+        margin-bottom: 16px;
+        text-align: center;
+        color: #ff6600;
+        text-shadow: 1px 1px 2px #000;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
       }
     </style>
   </head>
   <body>
-    <h1>CRUD Application</h1>
-    <p>
-      <strong>CRUD</strong> = <strong>Create</strong>, <strong>Read</strong>,
-      <strong>Update</strong>, <strong>Delete</strong>
-    </p>
-    <div class="card">
-      <div class="form-group">
-        <input id="title" placeholder="Title" />
-        <input id="category" placeholder="Category" />
-        <input id="due" type="date" />
-      </div>
-      <div class="form-group">
-        <textarea id="notes" placeholder="Notes" rows="2"></textarea>
-      </div>
-      <button onclick="addItem()">Create</button>
-      <input id="search" placeholder="Search..." oninput="renderTable()" />
-      <table>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Due</th>
-            <th>Notes</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
+    <header>
+      <div class="brand"><i class="fas fa-store"></i> ShopEase</div>
+      <nav id="navLinks"></nav>
+    </header>
+    <main class="wrap" id="app"></main>
+    <footer>ShopEase • Internship Project</footer>
+
     <script>
-      let items = JSON.parse(localStorage.getItem("items") || "[]");
-      if (items.length === 0) {
-        items = [
+      // Storage helper
+      let S = {
+        get: (k) => JSON.parse(localStorage.getItem(k) || "null"),
+        set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+      };
+      if (!S.get("products"))
+        S.set("products", [
           {
-            id: Date.now() + 1,
-            title: "Project Plan",
-            category: "Work",
-            due: "2025-08-20",
-            notes: "Draft project milestones",
+            id: "p1",
+            name: "Product A",
+            price: 9999,
+            desc: "High quality product",
+            icon: "fas fa-mobile-alt",
           },
           {
-            id: Date.now() + 2,
-            title: "Grocery List",
-            category: "Personal",
-            due: "2025-08-18",
-            notes: "Buy fruits and veggies",
+            id: "p2",
+            name: "Product B",
+            price: 19999,
+            desc: "Best seller product",
+            icon: "fas fa-laptop",
           },
           {
-            id: Date.now() + 3,
-            title: "Blog Post",
-            category: "Writing",
-            due: "2025-08-25",
-            notes: "Finish first draft",
+            id: "p3",
+            name: "Product C",
+            price: 29999,
+            desc: "Premium product",
+            icon: "fas fa-tablet-alt",
           },
-        ];
-        saveItems();
+        ]);
+      if (!S.get("users")) S.set("users", []);
+      if (!S.get("orders")) S.set("orders", []);
+      let user = null,
+        admin = null;
+
+      // Navigation
+      function nav() {
+        let n = document.getElementById("navLinks");
+        if (admin)
+          n.innerHTML = `<a href="#/admin">Dashboard</a><a href="#/addprod">Add Product</a><a href="#/viewcust">Customers</a><a href="#/vieworders">Orders</a><a href="#" onclick="logout()">Logout</a>`;
+        else if (user)
+          n.innerHTML = `<a href="#/">Home</a><a href="#/products">Products</a><a href="#/cart">Cart</a><a href="#/orders">My Orders</a><a href="#" onclick="logout()">Logout</a>`;
+        else
+          n.innerHTML = `<a href="#/">Home</a><a href="#/products">Products</a><a href="#/login">Login</a><a href="#/register">Register</a><a href="#/adminlogin">Admin</a>`;
       }
-      function saveItems() {
-        localStorage.setItem("items", JSON.stringify(items));
+
+      // Routing
+      function route() {
+        nav();
+        let h = location.hash;
+        if (h === "#/login") login();
+        else if (h === "#/register") register();
+        else if (h === "#/products") products();
+        else if (h === "#/cart") cart();
+        else if (h === "#/orders") orders();
+        else if (h === "#/adminlogin") adminLogin();
+        else if (h === "#/admin") adminDashboard();
+        else if (h === "#/addprod") addProductPage();
+        else if (h === "#/viewcust") viewCustomers();
+        else if (h === "#/vieworders") viewOrders();
+        else home();
       }
-      function addItem() {
-        const t = document.getElementById("title").value.trim();
-        const c = document.getElementById("category").value.trim();
-        const d = document.getElementById("due").value;
-        const n = document.getElementById("notes").value.trim();
-        if (!t) {
-          alert("Title is required");
+      window.addEventListener("hashchange", route);
+
+      // Home page
+      function home() {
+        let p = S.get("products");
+        document.getElementById("app").innerHTML = `
+  <h2>Welcome to ShopEase</h2>
+  <div class="grid">
+    ${p
+      .map(
+        (x) => `
+      <div class="card">
+        <div class="icon"><i class="${x.icon}"></i></div>
+        <h3>${x.name}</h3>
+        <p>${x.desc}</p>
+        <p>₹${x.price}</p>
+        <button class='btn' onclick='addToCart("${x.id}")'>Add to Cart</button>
+      </div>`
+      )
+      .join("")}
+  </div>`;
+      }
+
+      // User functions
+      function login() {
+        document.getElementById(
+          "app"
+        ).innerHTML = `<h2>User Login</h2><input id='em' placeholder='Email'><input id='pw' type='password' placeholder='Password'><button class='btn' onclick='doLogin()'>Login</button>`;
+      }
+      function register() {
+        document.getElementById(
+          "app"
+        ).innerHTML = `<h2>Register</h2><input id='em' placeholder='Email'><input id='pw' type='password' placeholder='Password'><button class='btn' onclick='doReg()'>Register</button>`;
+      }
+      function products() {
+        let p = S.get("products");
+        document.getElementById("app").innerHTML =
+          `<h2>Products</h2>` +
+          p
+            .map(
+              (x) =>
+                `<div class='card'><div class='icon'><i class='${x.icon}'></i></div><h3>${x.name}</h3><p>${x.desc}</p><p>₹${x.price}</p><button class='btn' onclick='addToCart("${x.id}")'>Add to Cart</button></div>`
+            )
+            .join("");
+      }
+      function addToCart(id) {
+        if (!user) {
+          alert("Login first");
+          route();
           return;
         }
-        items.push({ id: Date.now(), title: t, category: c, due: d, notes: n });
-        saveItems();
-        clearForm();
-        renderTable();
+        let c = S.get("cart_" + user.id) || [];
+        let f = c.find((i) => i.id === id);
+        f ? f.qty++ : c.push({ id, qty: 1 });
+        S.set("cart_" + user.id, c);
+        alert("Added");
       }
-      function clearForm() {
-        ["title", "category", "due", "notes"].forEach(
-          (id) => (document.getElementById(id).value = "")
+      function cart() {
+        if (!user) {
+          alert("Login first");
+          route();
+          return;
+        }
+        let c = S.get("cart_" + user.id) || [];
+        let p = S.get("products");
+        document.getElementById("app").innerHTML = `<h2>Cart</h2>${c
+          .map((i) => {
+            let pr = p.find((x) => x.id === i.id);
+            return `<p>${pr.name} x${i.qty} - ₹${pr.price * i.qty}</p>`;
+          })
+          .join(
+            ""
+          )}<button class='btn' onclick='placeOrder()'>Place Order (COD)</button>`;
+      }
+      function placeOrder() {
+        let c = S.get("cart_" + user.id) || [];
+        let tot = c.reduce(
+          (a, i) =>
+            a + S.get("products").find((p) => p.id === i.id).price * i.qty,
+          0
         );
+        let o = S.get("orders");
+        o.push({ id: Date.now(), uid: user.id, total: tot, status: "COD" });
+        S.set("orders", o);
+        S.set("cart_" + user.id, []);
+        alert("Order placed!");
+        route();
       }
-      function deleteItem(id) {
-        if (!confirm("Delete this record?")) return;
-        items = items.filter((i) => i.id !== id);
-        saveItems();
-        renderTable();
+      function orders() {
+        let o = S.get("orders").filter((x) => x.uid === user.id);
+        document.getElementById("app").innerHTML = `<h2>My Orders</h2>${o
+          .map((or) => `<p>Order #${or.id} - ₹${or.total} - ${or.status}</p>`)
+          .join("")}`;
       }
-      function editItem(id) {
-        const it = items.find((i) => i.id === id);
-        document.getElementById("title").value = it.title;
-        document.getElementById("category").value = it.category;
-        document.getElementById("due").value = it.due;
-        document.getElementById("notes").value = it.notes;
-        deleteItem(id);
+      function doLogin() {
+        let u = S.get("users").find(
+          (x) => x.email === em.value && x.pw === pw.value
+        );
+        if (u) {
+          user = u;
+          route();
+        } else alert("Invalid");
       }
-      function renderTable() {
-        const q = document.getElementById("search").value.toLowerCase();
-        const tb = document.getElementById("tbody");
-        tb.innerHTML = "";
-        items
-          .filter(
-            (i) =>
-              !q ||
-              [i.title, i.category, i.notes].join(" ").toLowerCase().includes(q)
+      function doReg() {
+        let u = { id: Date.now(), email: em.value, pw: pw.value };
+        let us = S.get("users");
+        us.push(u);
+        S.set("users", us);
+        alert("Registered!");
+        route();
+      }
+
+      // Admin functions
+      function adminLogin() {
+        document.getElementById(
+          "app"
+        ).innerHTML = `<h2>Admin Login</h2><input id='adm' placeholder='Email'><input id='pw' type='password' placeholder='Password'><button class='btn' onclick='doAdminLogin()'>Login</button>`;
+      }
+      function doAdminLogin() {
+        if (adm.value === "admin@shop.com" && pw.value === "admin") {
+          admin = { email: adm.value };
+          route();
+        } else alert("Invalid");
+      }
+      function adminDashboard() {
+        document.getElementById(
+          "app"
+        ).innerHTML = `<h2>Admin Dashboard</h2><p>Manage products and orders</p>`;
+      }
+      function addProductPage() {
+        document.getElementById(
+          "app"
+        ).innerHTML = `<h2>Add Product</h2><input id='pname' placeholder='Name'><input id='pprice' placeholder='Price'><input id='picon' placeholder='Icon class e.g. fas fa-tv'><button class='btn' onclick='addProduct()'>Add</button>`;
+      }
+      function addProduct() {
+        let p = S.get("products");
+        p.push({
+          id: "p" + Date.now(),
+          name: pname.value,
+          price: parseInt(pprice.value),
+          desc: "New",
+          icon: picon.value,
+        });
+        S.set("products", p);
+        alert("Added");
+        route();
+      }
+      function viewCustomers() {
+        let u = S.get("users");
+        document.getElementById("app").innerHTML = `<h2>Customers</h2>${u
+          .map((x) => `<p>${x.email}</p>`)
+          .join("")}`;
+      }
+      function viewOrders() {
+        let o = S.get("orders");
+        document.getElementById("app").innerHTML = `<h2>All Orders</h2>${o
+          .map(
+            (or) =>
+              `<p>Order #${or.id} - ₹${or.total} - User: ${or.uid} - ${or.status}</p>`
           )
-          .forEach((i) => {
-            tb.insertAdjacentHTML(
-              "beforeend",
-              `<tr style="font-style:italic"><td>${i.title}</td><td>${
-                i.category || "-"
-              }</td><td>${i.due || "-"}</td><td>${
-                i.notes || "-"
-              }</td><td class="actions"><button onclick="editItem(${
-                i.id
-              })">Update</button><button onclick="deleteItem(${
-                i.id
-              })">Delete</button></td></tr>`
-            );
-          });
+          .join("")}`;
       }
-      renderTable();
+      function logout() {
+        user = null;
+        admin = null;
+        route();
+      }
+
+      route();
     </script>
   </body>
 </html>
